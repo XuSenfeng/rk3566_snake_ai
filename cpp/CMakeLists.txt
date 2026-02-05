@@ -24,7 +24,16 @@ add_executable(${PROJECT_NAME}
     main.cc
 )
 
+add_executable(rknn_snake_pipe_demo
+    pipe_demo.cc
+)
+
 target_link_libraries(${PROJECT_NAME}
+    ${LIBRKNNRT}
+    dl
+)
+
+target_link_libraries(rknn_snake_pipe_demo
     ${LIBRKNNRT}
     dl
 )
@@ -46,6 +55,13 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     ${LIBRKNNRT_INCLUDES}
 )
 
+target_include_directories(rknn_snake_pipe_demo PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${LIBRKNNRT_INCLUDES}
+)
+
 install(TARGETS ${PROJECT_NAME} DESTINATION .)
+install(TARGETS rknn_snake_pipe_demo DESTINATION .)
+install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/pipe_send.sh DESTINATION . PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
 file(GLOB RKNN_FILES "${CMAKE_CURRENT_SOURCE_DIR}/../model/*.rknn")
 install(FILES ${RKNN_FILES} DESTINATION model)
